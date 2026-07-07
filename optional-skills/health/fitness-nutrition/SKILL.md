@@ -11,7 +11,7 @@ authors:
   - haileymarshall
 license: MIT
 metadata:
-  hermes:
+  vera:
     tags: [health, fitness, nutrition, gym, workout, diet, exercise]
     category: health
     prerequisites:

@@ -113,8 +113,8 @@ export interface Translations {
     starting: string;
     startedInBackground: string;
     stopped: string;
-    updateHermes: string;
-    updatingHermes: string;
+    updateVera: string;
+    updatingVera: string;
     waitingForOutput: string;
   };
 

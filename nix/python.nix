@@ -95,6 +95,6 @@ let
         pythonPackageOverrides
       ]);
 in
-pythonSet.mkVirtualEnv "hermes-agent-env" {
-  hermes-agent = [ "all" ];
+pythonSet.mkVirtualEnv "vera-agent-env" {
+  vera-agent = [ "all" ];
 }

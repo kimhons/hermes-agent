@@ -7,10 +7,10 @@ import pytest
 
 
 def _make_cli_stub():
-    """Create a minimal HermesCLI-like object with stream state."""
-    from cli import HermesCLI
+    """Create a minimal VeraCLI-like object with stream state."""
+    from cli import VeraCLI
 
-    cli = HermesCLI.__new__(HermesCLI)
+    cli = VeraCLI.__new__(VeraCLI)
     cli.show_reasoning = False
     cli._stream_buf = ""
     cli._stream_started = False

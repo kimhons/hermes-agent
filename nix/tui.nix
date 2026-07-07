@@ -1,5 +1,5 @@
-# nix/tui.nix — Hermes TUI (Ink/React) compiled with tsc and bundled
-{ pkgs, hermesNpmLib, ... }:
+# nix/tui.nix — Vera TUI (Ink/React) compiled with tsc and bundled
+{ pkgs, veraNpmLib, ... }:
 let
   src = ../ui-tui;
   npmDeps = pkgs.fetchNpmDeps {
@@ -7,13 +7,13 @@ let
     hash = "sha256-RU4qSHgJPMyfRSEJDzkG4+MReDZDc6QbTD2wisa5QE0=";
   };
 
-  npm = hermesNpmLib.mkNpmPassthru { folder = "ui-tui"; attr = "tui"; pname = "hermes-tui"; };
+  npm = veraNpmLib.mkNpmPassthru { folder = "ui-tui"; attr = "tui"; pname = "vera-tui"; };
 
   packageJson = builtins.fromJSON (builtins.readFile (src + "/package.json"));
   version = packageJson.version;
 in
 pkgs.buildNpmPackage (npm // {
-  pname = "hermes-tui";
+  pname = "vera-tui";
   inherit src npmDeps version;
 
   doCheck = false;
@@ -21,19 +21,19 @@ pkgs.buildNpmPackage (npm // {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/lib/hermes-tui
+    mkdir -p $out/lib/vera-tui
 
-    cp -r dist $out/lib/hermes-tui/dist
+    cp -r dist $out/lib/vera-tui/dist
 
     # runtime node_modules
-    cp -r node_modules $out/lib/hermes-tui/node_modules
+    cp -r node_modules $out/lib/vera-tui/node_modules
 
-    # @hermes/ink is a file: dependency, we need to copy it in fr
-    rm -f $out/lib/hermes-tui/node_modules/@hermes/ink
-    cp -r packages/hermes-ink $out/lib/hermes-tui/node_modules/@hermes/ink
+    # @vera/ink is a file: dependency, we need to copy it in fr
+    rm -f $out/lib/vera-tui/node_modules/@vera/ink
+    cp -r packages/vera-ink $out/lib/vera-tui/node_modules/@vera/ink
 
     # package.json needed for "type": "module" resolution
-    cp package.json $out/lib/hermes-tui/
+    cp package.json $out/lib/vera-tui/
 
     runHook postInstall
   '';

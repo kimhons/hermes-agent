@@ -28,7 +28,7 @@ from typing import List, Dict, Any, Set, Optional
 
 # Shared tool list for CLI and all messaging platform toolsets.
 # Edit this once to update all platforms simultaneously.
-_HERMES_CORE_TOOLS = [
+_VERA_CORE_TOOLS = [
     # Web
     "web_search", "web_extract",
     # Terminal + process management
@@ -242,13 +242,13 @@ TOOLSETS = {
     },
     
     # ==========================================================================
-    # Full Hermes toolsets (CLI + messaging platforms)
+    # Full Vera toolsets (CLI + messaging platforms)
     #
     # All platforms share the same core tools (including send_message,
     # which is gated on gateway running via its check_fn).
     # ==========================================================================
 
-    "hermes-acp": {
+    "vera-acp": {
         "description": "Editor integration (VS Code, Zed, JetBrains) — coding-focused tools without messaging, audio, or clarify UI",
         "tools": [
             "web_search", "web_extract",
@@ -267,7 +267,7 @@ TOOLSETS = {
         "includes": []
     },
 
-    "hermes-api-server": {
+    "vera-api-server": {
         "description": "OpenAI-compatible API server — full agent tools accessible via HTTP (no interactive UI tools like clarify or send_message)",
         "tools": [
             # Web
@@ -300,138 +300,138 @@ TOOLSETS = {
         "includes": []
     },
     
-    "hermes-cli": {
+    "vera-cli": {
         "description": "Full interactive CLI toolset - all default tools plus cronjob management",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-cron": {
-        # Mirrors hermes-cli so cron's "default" toolset is the same set of
-        # core tools users see interactively — then `hermes tools` filters
+    "vera-cron": {
+        # Mirrors vera-cli so cron's "default" toolset is the same set of
+        # core tools users see interactively — then `vera tools` filters
         # them down per the platform config. _DEFAULT_OFF_TOOLSETS (moa,
         # homeassistant, rl) are excluded by _get_platform_tools() unless
         # the user explicitly enables them.
-        "description": "Default cron toolset - same core tools as hermes-cli; gated by `hermes tools`",
-        "tools": _HERMES_CORE_TOOLS,
+        "description": "Default cron toolset - same core tools as vera-cli; gated by `vera tools`",
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-telegram": {
+    "vera-telegram": {
         "description": "Telegram bot toolset - full access for personal use (terminal has safety checks)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
     
-    "hermes-discord": {
+    "vera-discord": {
         "description": "Discord bot toolset - full access (terminal has safety checks via dangerous command approval)",
-        "tools": _HERMES_CORE_TOOLS + [
+        "tools": _VERA_CORE_TOOLS + [
             # Discord server introspection & management (gated on DISCORD_BOT_TOKEN via check_fn)
             "discord_server",
         ],
         "includes": []
     },
     
-    "hermes-whatsapp": {
+    "vera-whatsapp": {
         "description": "WhatsApp bot toolset - similar to Telegram (personal messaging, more trusted)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
     
-    "hermes-slack": {
+    "vera-slack": {
         "description": "Slack bot toolset - full access for workspace use (terminal has safety checks)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
     
-    "hermes-signal": {
+    "vera-signal": {
         "description": "Signal bot toolset - encrypted messaging platform (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-bluebubbles": {
+    "vera-bluebubbles": {
         "description": "BlueBubbles iMessage bot toolset - Apple iMessage via local BlueBubbles server",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-homeassistant": {
+    "vera-homeassistant": {
         "description": "Home Assistant bot toolset - smart home event monitoring and control",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-email": {
-        "description": "Email bot toolset - interact with Hermes via email (IMAP/SMTP)",
-        "tools": _HERMES_CORE_TOOLS,
+    "vera-email": {
+        "description": "Email bot toolset - interact with Vera via email (IMAP/SMTP)",
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-mattermost": {
+    "vera-mattermost": {
         "description": "Mattermost bot toolset - self-hosted team messaging (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-matrix": {
+    "vera-matrix": {
         "description": "Matrix bot toolset - decentralized encrypted messaging (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-dingtalk": {
+    "vera-dingtalk": {
         "description": "DingTalk bot toolset - enterprise messaging platform (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-feishu": {
+    "vera-feishu": {
         "description": "Feishu/Lark bot toolset - enterprise messaging via Feishu/Lark (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-weixin": {
+    "vera-weixin": {
         "description": "Weixin bot toolset - personal WeChat messaging via iLink (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-qqbot": {
+    "vera-qqbot": {
         "description": "QQBot toolset - QQ messaging via Official Bot API v2 (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-wecom": {
+    "vera-wecom": {
         "description": "WeCom bot toolset - enterprise WeChat messaging (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-wecom-callback": {
+    "vera-wecom-callback": {
         "description": "WeCom callback toolset - enterprise self-built app messaging (full access)",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-sms": {
-        "description": "SMS bot toolset - interact with Hermes via SMS (Twilio)",
-        "tools": _HERMES_CORE_TOOLS,
+    "vera-sms": {
+        "description": "SMS bot toolset - interact with Vera via SMS (Twilio)",
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-webhook": {
+    "vera-webhook": {
         "description": "Webhook toolset - receive and process external webhook events",
-        "tools": _HERMES_CORE_TOOLS,
+        "tools": _VERA_CORE_TOOLS,
         "includes": []
     },
 
-    "hermes-gateway": {
+    "vera-gateway": {
         "description": "Gateway toolset - union of all messaging platform tools",
         "tools": [],
-        "includes": ["hermes-telegram", "hermes-discord", "hermes-whatsapp", "hermes-slack", "hermes-signal", "hermes-bluebubbles", "hermes-homeassistant", "hermes-email", "hermes-sms", "hermes-mattermost", "hermes-matrix", "hermes-dingtalk", "hermes-feishu", "hermes-wecom", "hermes-wecom-callback", "hermes-weixin", "hermes-qqbot", "hermes-webhook"]
+        "includes": ["vera-telegram", "vera-discord", "vera-whatsapp", "vera-slack", "vera-signal", "vera-bluebubbles", "vera-homeassistant", "vera-email", "vera-sms", "vera-mattermost", "vera-matrix", "vera-dingtalk", "vera-feishu", "vera-wecom", "vera-wecom-callback", "vera-weixin", "vera-qqbot", "vera-webhook"]
     }
 }
 

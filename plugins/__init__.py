@@ -1,1 +1,1 @@
-# Hermes plugins package
+# Vera plugins package
